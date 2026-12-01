@@ -1,0 +1,9 @@
+name: perm caller A (geen permissions-blok)
+on:
+  push:
+    branches: [permtest]
+jobs:
+  call:
+    uses: ./.github/workflows/perm-reusable.yml
+    with:
+      ref: permtest-out-a

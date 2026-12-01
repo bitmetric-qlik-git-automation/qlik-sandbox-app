@@ -1,0 +1,20 @@
+name: perm reusable
+on:
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: true
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probeer te pushen
+        run: |
+          git config user.name probe
+          git config user.email probe@example.com
+          git commit --allow-empty -q -m "perm probe"
+          if git push origin HEAD:refs/heads/${{ inputs.ref }}; then echo "RESULT=PUSH_OK"; else echo "RESULT=PUSH_DENIED"; fi

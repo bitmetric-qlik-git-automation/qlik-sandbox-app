@@ -1,0 +1,11 @@
+name: perm caller B (contents write)
+on:
+  push:
+    branches: [permtest]
+permissions:
+  contents: write
+jobs:
+  call:
+    uses: ./.github/workflows/perm-reusable.yml
+    with:
+      ref: permtest-out-b
