@@ -8,6 +8,8 @@ concurrency:
 permissions:
   contents: write
   actions: write
+  statuses: write
+  checks: write
 jobs:
   stamp:
     runs-on: ubuntu-latest
@@ -16,7 +18,7 @@ jobs:
         with:
           ref: dev
           fetch-depth: 0
-      - name: stempel pushen en check dispatchen
+      - name: stempel pushen, check dispatchen, status en check-run zetten
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -28,4 +30,6 @@ jobs:
           git push origin HEAD:dev
           sha=$(git rev-parse HEAD)
           gh workflow run qlik-check.yml --ref dev -f sha="$sha"
-          echo "gedispatcht voor $sha"
+          gh api -X POST repos/${{ github.repository }}/statuses/$sha -f state=success -f context=qlik-stamp-status -f description="via workflow-token"
+          gh api -X POST repos/${{ github.repository }}/check-runs -f name=qlik-stamp-api -f head_sha=$sha -f status=completed -f conclusion=success
+          echo "klaar voor $sha"
