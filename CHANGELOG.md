@@ -2,12 +2,12 @@
 
 Alle wijzigingen worden hier bijgehouden.
 
-## [v0.2.0] - 2026-12-01
+## [v0.1.1] - 2026-12-01
 
-*Door: Mitchell Krops (Bitmetric)*
+*Door: Sandbox Dev*
 
-### Toegevoegd
-- pending dev-werk
+### Opgelost
+- kpi anders
 
 ## [v0.1.0] - 2026-12-01
 
