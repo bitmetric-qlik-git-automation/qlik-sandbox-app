@@ -1,0 +1,31 @@
+name: Qlik stamp (sandbox)
+on:
+  push:
+    branches: [dev]
+concurrency:
+  group: qlik-writer
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+      - name: stempel pushen en check dispatchen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name qlik-release-bot
+          git config user.email bot@example.com
+          echo "stamp ${{ github.sha }}" > stamp.txt
+          git add -A
+          git commit -m "chore(release): stempel"
+          git push origin HEAD:dev
+          sha=$(git rev-parse HEAD)
+          gh workflow run qlik-check.yml --ref dev -f sha="$sha"
+          echo "gedispatcht voor $sha"

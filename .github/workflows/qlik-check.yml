@@ -1,0 +1,19 @@
+name: Qlik check
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        required: true
+permissions:
+  contents: read
+jobs:
+  check:
+    name: qlik-stamp-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - run: |
+          echo "HEAD=$(git rev-parse HEAD) verwacht=${{ inputs.sha }}"
+          [ "$(git rev-parse HEAD)" = "${{ inputs.sha }}" ] || { echo "verouderd"; exit 1; }
