@@ -1,0 +1,24 @@
+name: bot approve (test)
+
+# Test voor C6: telt een goedkeuring door de Actions-bot mee voor een verplichte review?
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "PR-nummer"
+        required: true
+        type: string
+
+permissions:
+  pull-requests: write
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keur de PR goed met de workflow-token
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+          REPO: ${{ github.repository }}
+        run: gh pr review "$PR" --approve --repo "$REPO" --body "goedkeuring door de workflow-token (test)"
